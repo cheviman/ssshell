@@ -11,27 +11,40 @@
     pacman -S \
       mingw-w64-x86_64-ninja \
       mingw-w64-x86_64-meson \
+      mingw-w64-x86_64-gcc \
+      mingw-w64-x86_64-readline \
       mingw-w64-x86_64-libftdi
+
+  Without `libftdi` it builds with the serial port alone.
 
 ### Arch Linux
 
   Install the following packages
 
-    pacman -S ninja meson libftdi
+    pacman -S ninja meson readline libftdi
 
 ## Installation
 
   If all requirements are met, as a _normal_ user, perform the following to build
 
-    meson build
-    cd build
-    ninja
+    meson setup build
+    meson compile -C build
 
   In order to use `ssshell` as a normal user, under Linux, write your own udev
   rule in `/etc/udev/rules.d/99-usb-cart.rules`
 
     # FTDI Devices: FT4232HL/Q
     SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6011", MODE="0664", GROUP="plugdev"
+
+### A serial port
+
+  `dseld` takes a serial port of the PC, wired to the Saturn's, when the
+  environment names it. The speed is 9600 if it isn't given:
+
+    SSUSB_SERIAL_PORT=/dev/ttyUSB0      (COM3 on Windows)
+    SSUSB_SERIAL_SPEED=9600
+
+  The program at the console's end has to answer the USB cartridge's commands.
 
 ### Notes about Linux
 

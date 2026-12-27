@@ -96,7 +96,7 @@ shell_line_get(void)
         return _line;
 }
 
-void
+bool
 shell_readline(void)
 {
         __shell_signal_set(_sigint_handler);
@@ -105,7 +105,11 @@ shell_readline(void)
 
         __shell_signal_clear();
 
-        if ((rline != NULL) && (*rline != '\0')) {
+        if (rline == NULL) {
+                return false;
+        }
+
+        if (*rline != '\0') {
                 const size_t rsize = (strlen(rline)) + 1;
 
                 if (rsize > _line.size) {
@@ -115,17 +119,19 @@ shell_readline(void)
 
                 if (_line.buffer == NULL) {
                         /* XXX: Error */
-                        return;
+                        return false;
                 }
 
                 (void)strcpy(_line.buffer, rline);
                 _line.size = rsize;
-
-                free(rline);
         } else {
                 _line.buffer[0] = '\0';
                 _line.size = 0;
         }
+
+        free(rline);
+
+        return true;
 }
 
 void

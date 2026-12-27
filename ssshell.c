@@ -50,7 +50,9 @@ main(int argc, char *argv[])
         parser_t * const parser = parser_new();
 
         while (_state.running) {
-                shell_readline();
+                if (!shell_readline()) {
+                        break;
+                }
 
                 const line_t line = shell_line_get();
                 parser_ret_t parser_ret = parse(parser, line);

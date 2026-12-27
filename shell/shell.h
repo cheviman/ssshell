@@ -1,6 +1,7 @@
 #ifndef SHELL_SHELL_H
 #define SHELL_SHELL_H
 
+#include <stdbool.h>
 #include <stddef.h>
 
 #include "line.h"
@@ -13,7 +14,8 @@ void shell_prompt_set(const char *prompt);
 
 line_t shell_line_get(void);
 
-void shell_readline(void);
+/* false at the end of the input: Ctrl+D, or a script that has no more lines */
+bool shell_readline(void);
 
 void shell_history_add(const line_t *line);
 

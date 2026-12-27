@@ -1,8 +1,8 @@
 [wrap-git]
 directory = libssusb
-url = https://github.com/ijacquez/libssusb.git
+url = https://github.com/cheviman/libssusb.git
 depth = 1
-revision = 1.0.0
+revision = ccfedb7ae6405fd638c2949d3b61c4b587402d30
 
 [provide]
 libssusb-1.0.0 = libssusb_dep

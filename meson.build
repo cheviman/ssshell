@@ -7,7 +7,7 @@
 project(
   'ssshell',
   'c',
-  version: run_command('cat', 'VERSION', check: true).stdout().strip(),
+  version: files('VERSION'),
   default_options: [
     'warning_level=3'
   ],
